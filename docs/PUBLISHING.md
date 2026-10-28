@@ -8,8 +8,9 @@
    建议在仓库 Settings 里加上 topics：`dsh-plugin`、`deepseek-harness`、`dsh`、`cordis`、`boot-splash`。
 2. **npm 账号**：确认包名 `dsh-tech-splash` 可用（当前 npm 上未被占用）。
    `npm login` 后执行 `npm whoami` 确认。
-3. **npm token**：在 npm 账号里创建 Automation Token（需要 publish 权限），加到 GitHub 仓库的
+3. **npm token（可选但推荐）**：在 npm 账号里创建 Automation Token（需要 publish 权限），加到 GitHub 仓库的
    **Settings → Secrets and variables → Actions → New repository secret**，名字为 `NPM_TOKEN`。
+   没有 token 时 release 工作流仍会打包并创建 GitHub Release（可作为 GitHub-only 安装源），只是跳过 npm 发布。
 4. **Actions 权限**：仓库 Settings → Actions → General → Workflow permissions 选择
    **Read and write permissions**（`release.yml` 里也显式声明了 `contents: write`）。
 
