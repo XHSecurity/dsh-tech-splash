@@ -37,7 +37,7 @@ git push origin main --tags
 
 - 校验 tag 与 `package.json` 版本一致；
 - 跑语法与索引一致性检查；
-- `npm publish --access public --provenance`；
+- 配置了 `NPM_TOKEN` 时执行 `npm publish --access public --provenance`；
 - `npm pack` 并把 `.tgz` 附到自动创建的 GitHub Release。
 
 发完确认：
@@ -46,7 +46,7 @@ git push origin main --tags
 npm view dsh-tech-splash version
 ```
 
-如果版本号没变，检查 GitHub Actions 的运行日志与 `NPM_TOKEN`。
+如果版本号没变，检查 GitHub Actions 的运行日志与 `NPM_TOKEN`；没配 token 时这一步会跳过，只生成 GitHub Release。
 
 ### 手动发布（不走 CI）
 
