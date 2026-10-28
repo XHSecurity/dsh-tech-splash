@@ -13,7 +13,7 @@
  *
  * Keep this script dependency-free: it runs in CI before publishing.
  */
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import path from 'node:path';
 
@@ -167,6 +167,7 @@ function main() {
     return;
   }
 
+  mkdirSync(path.dirname(INDEX_PATH), { recursive: true });
   writeFileSync(INDEX_PATH, `${JSON.stringify(document, null, 2)}\n`, 'utf8');
   console.log(`wrote market/index.json for ${document.plugins[0].name}@${document.plugins[0].versions[0].version}`);
 }
