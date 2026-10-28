@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "DeepSeek HARNESS Boot Splash",
+    "description": "Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. Follows the system, light or dark theme automatically."
+  }
+}

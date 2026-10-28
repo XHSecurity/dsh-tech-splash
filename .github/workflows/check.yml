@@ -1,0 +1,25 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Syntax and JSON checks
+        run: |
+          node --check index.js
+          node --check client.js
+          node -e "for (const f of ['package.json','locale/en.json','locale/zh.json','market/index.json']) JSON.parse(require('node:fs').readFileSync(f,'utf8')); console.log('json ok')"
+      - name: Market index matches the package
+        run: npm run market:check

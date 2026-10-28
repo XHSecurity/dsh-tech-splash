@@ -1,0 +1,75 @@
+{
+  "format": 1,
+  "title": {
+    "en": "XHSecurity DSH plugins",
+    "zh": "XHSecurity DSH 插件"
+  },
+  "description": {
+    "en": "Community DeepSeek Harness bundles maintained by XHSecurity.",
+    "zh": "XHSecurity 维护的 DeepSeek Harness 社区插件。"
+  },
+  "metadata": {
+    "categories": {
+      "appearance": {
+        "title": {
+          "en": "Appearance & UI",
+          "zh": "外观与界面"
+        }
+      }
+    }
+  },
+  "plugins": [
+    {
+      "name": "dsh-tech-splash",
+      "title": {
+        "en": "DeepSeek HARNESS Boot Splash",
+        "zh": "DeepSeek HARNESS 启动屏"
+      },
+      "description": {
+        "en": "Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. Follows the system, light or dark theme automatically.",
+        "zh": "启动时播放纯黑白科幻 HUD 启动序列：官方鲸鱼徽标、环形仪表、启动日志与合成科技音效，启动完成后点击（或按 Enter）进入程序。自动跟随系统 / 亮色 / 暗色主题。"
+      },
+      "icon": "../icon.svg",
+      "author": "XHSecurity",
+      "homepage": "https://github.com/XHSecurity/dsh-tech-splash#readme",
+      "repository": {
+        "url": "https://github.com/XHSecurity/dsh-tech-splash"
+      },
+      "metadata": {
+        "category": "appearance",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "cordis",
+          "web-ui",
+          "boot-screen",
+          "splash-screen",
+          "startup",
+          "hud",
+          "monochrome",
+          "splash",
+          "boot",
+          "deepseek",
+          "harness",
+          "theme",
+          "启动屏",
+          "启动界面",
+          "黑白"
+        ]
+      },
+      "versions": [
+        {
+          "version": "1.2.0",
+          "publishTimestamp": 1793159670,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": ">=0.2.1-rc.3 <0.3.0"
+          }
+        }
+      ]
+    }
+  ]
+}
