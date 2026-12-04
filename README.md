@@ -44,6 +44,7 @@
 
 ### 推荐方式
 直接使用 https://github.com/XHSecurity/dsh-tech-splash 安装
+![示例图片](2.png)
 
 ### 方式一：插件市场（推荐）
 
