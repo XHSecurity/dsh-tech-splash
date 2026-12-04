@@ -42,6 +42,9 @@
 
 ## 安装
 
+### 推荐方式
+直接使用 https://github.com/XHSecurity/dsh-tech-splash 安装
+
 ### 方式一：插件市场（推荐）
 
 插件上架 [awesome-dsh-plugin](https://github.com/awesome-dsh-plugin/awesome-dsh-plugin) 精选列表后，在 dshmarket 或 DSH 的**插件**页搜索 **“DeepSeek HARNESS 启动屏”** 即可一键安装。
