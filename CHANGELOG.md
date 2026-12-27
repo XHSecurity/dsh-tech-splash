@@ -2,6 +2,16 @@
 
 本项目的所有重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [1.3.1] - 2026-12-27
+
+### Added
+- README（中 / 英）新增实际运行截图：DSH `0.4.0-rc.1` 下的暗色 / 亮色启动屏，右上角 `BUILD 0.4.0-RC.1` 由运行时自动识别；根目录 `1.png` 同步更新为最新亮色运行截图。
+- `scripts/test-version.mjs` 回归测试：校验实时 manifest 优先、启动 manifest 回退、每次渲染重新读取版本，以及未知版本时隐藏标签；`npm run check` 现在会运行该测试。
+
+### Changed
+- README 特性说明明确「每次启动 / 刷新都会重新读取运行版本」，升级 DSH 后版本标签自动跟随。
+- 发布包 `files` 加入 `screenshots/*.png`，并在目录结构中标注截图位置。
+
 ## [1.3.0] - 2026-12-27
 
 适配 DSH 0.4.0-rc.1，并做一轮稳定性与交互优化。

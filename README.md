@@ -25,7 +25,7 @@
 - **合成科技音效**：低频起航轰声、逐行“滴”声、就绪双音、点击进入时的上行音阶与气流声；全部由 Web Audio 实时合成，**不加载任何音频文件**。
 - **点击启动进入程序**：进度跑满后停在「引擎就绪 · 等待启动」，点击任意处、点击「点击启动」或按 <kbd>Enter</kbd> 才真正进入；启动中点击只会快进到就绪。
 - **跟随主题**：通过 slot 的标准 `useTheme` prop 读取 DSH 当前解析后的主题（亮色 / 暗色，含跟随系统），实时同步。
-- **版本自动识别**：右上角 `BUILD <版本>` 自动读取当前运行的 DSH 版本（优先 `ctx.modules.manifest.release.version`，回退 `window.__DSH_BOOT__.release.version`），升级 DSH 后无需改插件代码；都取不到时隐藏版本标签。
+- **版本自动识别**：每次启动/刷新页面都会重新读取当前运行的 DSH 版本，右上角 `BUILD <版本>` 自动显示（优先 `ctx.modules.manifest.release.version`，回退 `window.__DSH_BOOT__.release.version`），升级 DSH 后无需改插件代码；都取不到时隐藏版本标签。
 - **桌面端可点**：遮罩根节点声明 `data-window-drag-exclude`，在 Electron 桌面窗口的可拖拽区域上也能点击进入。
 - **可静音**：右上角「音效 开/关」，选择会记住（`localStorage`，键名 `dsh.techSplash.muted`）。
 - **零网络请求**：除 DSH 本身的页面加载外，不请求任何外部资源，不上报任何数据。
@@ -39,8 +39,15 @@
 | 点击 / Enter | 白光一闪 + 轻微放大 | 气流扫频 + 三音上行 + 低频落点 |
 | 结束后 | 淡出，进入 DSH 主界面 | — |
 
-## 效果展示
-![示例图片](1.png)
+## 运行截图
+
+以下截图取自真实运行的 DSH `0.4.0-rc.1`（Web UI），右上角的 `BUILD 0.4.0-RC.1` 由程序运行时自动识别，并非硬编码：
+
+| 暗色主题 | 亮色主题 |
+| :---: | :---: |
+| ![暗色主题运行截图](screenshots/runtime-dark.png) | ![亮色主题运行截图](screenshots/runtime-light.png) |
+
+升级 DSH 后重新启动或刷新页面，版本号会自动跟随新的运行版本，无需修改插件。
 
 ## 安装
 
@@ -122,8 +129,10 @@ dsh plugin add dsh-tech-splash
 ├── cordis.patch.yml           # bundle 载入条目
 ├── icon.svg                   # 插件图标（黑白鲸鱼）
 ├── locale/{zh,en}.json        # 插件页标题与描述
+├── screenshots/               # 实际运行截图（暗色 / 亮色）
 ├── market/index.json          # 插件市场 format 1 索引（脚本生成）
 ├── scripts/make-market-index.mjs
+├── scripts/test-version.mjs   # 版本自动识别回归测试（npm run check 调用）
 ├── docs/PUBLISHING.md         # 发版与上架指南
 └── .github/workflows/         # CI 检查与 tag 自动发布
 ```

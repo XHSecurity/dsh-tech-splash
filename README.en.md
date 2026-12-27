@@ -25,7 +25,7 @@
 - **Synthesized sound cues** — a low launch swell, a blip per log line, a two-note ready chime, and a rising arpeggio plus air sweep when you enter. All generated with Web Audio; **no audio files are loaded**.
 - **Click to enter** — when the progress completes, the splash holds at "engine ready · awaiting launch". Click anywhere, click the button, or press <kbd>Enter</kbd> to enter; clicking during boot only fast-forwards to ready.
 - **Theme aware** — reads the resolved DSH theme (light / dark, including system) through the slot's standard `useTheme` prop and follows changes live.
-- **Automatic version label** — the HUD's `BUILD <version>` tag reads the running DSH version (preferring `ctx.modules.manifest.release.version`, falling back to `window.__DSH_BOOT__.release.version`) so DSH upgrades need no plugin code change; the tag is hidden when neither is available.
+- **Automatic version label** — on every launch or page refresh the HUD's `BUILD <version>` tag re-reads the running DSH version (preferring `ctx.modules.manifest.release.version`, falling back to `window.__DSH_BOOT__.release.version`) so DSH upgrades need no plugin code change; the tag is hidden when neither is available.
 - **Desktop clickable** — the overlay root declares `data-window-drag-exclude`, so clicks still register over Electron desktop drag regions.
 - **Mute toggle** — top-right "SFX ON/OFF", persisted in `localStorage` under `dsh.techSplash.muted`.
 - **No network calls** — apart from loading the DSH page itself, the plugin fetches nothing and reports nothing.
@@ -38,6 +38,16 @@
 | Ready | "engine ready · awaiting launch", pulsing "CLICK TO START" | two-note chime |
 | Click / Enter | white flash + slight zoom | air sweep + rising arpeggio + low hit |
 | After | fades out to DSH | — |
+
+## Screenshots
+
+Captured from a real DSH `0.4.0-rc.1` Web UI session. The top-right `BUILD 0.4.0-RC.1` readout is detected at runtime, not hardcoded:
+
+| Dark theme | Light theme |
+| :---: | :---: |
+| ![Dark theme runtime screenshot](screenshots/runtime-dark.png) | ![Light theme runtime screenshot](screenshots/runtime-light.png) |
+
+After a DSH upgrade, restart or refresh the page and the label follows the newly running version with no plugin changes.
 
 ## Install
 
@@ -114,8 +124,10 @@ Run `npm run check` after editing.
 ├── cordis.patch.yml           # bundle entry
 ├── icon.svg                   # black-and-white plugin icon
 ├── locale/{zh,en}.json        # plugin card title and description
+├── screenshots/               # runtime screenshots (dark / light)
 ├── market/index.json          # format 1 market index (generated)
 ├── scripts/make-market-index.mjs
+├── scripts/test-version.mjs   # version readout regression test (run by npm run check)
 ├── docs/PUBLISHING.md         # release and listing guide
 └── .github/workflows/         # CI checks and tag publishing
 ```
