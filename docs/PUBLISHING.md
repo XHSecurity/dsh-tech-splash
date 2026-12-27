@@ -95,7 +95,7 @@ https://raw.githubusercontent.com/XHSecurity/dsh-tech-splash/main/market/index.j
 
 `package.json` 里两处与 DSH 版本有关，改动时保持一致：
 
-- `engines.dsh`：安装/启动时的硬性范围，示例 `">=0.2.1-rc.3 <0.3.0"`；
+- `engines.dsh`：安装/启动时的硬性范围，示例 `"^0.4.0-rc.1"`；
 - `dsh.compatibility.dshReleases`：按 DSH 发行版逐项声明 `compatible` / `incompatible` / `unknown`。
 
 DSH 新版本发布后：在对应版本上验证启动屏（刷新、点击启动、亮/暗主题、音效），

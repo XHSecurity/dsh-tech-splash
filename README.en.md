@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-tech-splash"><img src="https://img.shields.io/npm/v/dsh-tech-splash" alt="npm version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/XHSecurity/dsh-tech-splash" alt="license" /></a>
-  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DSH-0.2.1--rc.3%2B-black" alt="DSH 0.2.1-rc.3+" /></a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DSH-0.4.0--rc.1-black" alt="DSH 0.4.0-rc.1" /></a>
 </p>
 
 <p align="center">A monochrome sci-fi startup screen for DeepSeek Harness: the official whale mark, a HUD boot sequence, synthesized sound cues, and click-to-enter.</p>
@@ -24,7 +24,9 @@
 - **Boot log and telemetry** — six log lines light up in order, with depth / fins / bubbles / link / theme readouts.
 - **Synthesized sound cues** — a low launch swell, a blip per log line, a two-note ready chime, and a rising arpeggio plus air sweep when you enter. All generated with Web Audio; **no audio files are loaded**.
 - **Click to enter** — when the progress completes, the splash holds at "engine ready · awaiting launch". Click anywhere, click the button, or press <kbd>Enter</kbd> to enter; clicking during boot only fast-forwards to ready.
-- **Theme aware** — reads the resolved DSH theme (system / light / dark) and follows `theme/change` live.
+- **Theme aware** — reads the resolved DSH theme (light / dark, including system) through the slot's standard `useTheme` prop and follows changes live.
+- **Automatic version label** — the HUD's `BUILD <version>` tag reads the running DSH version (preferring `ctx.modules.manifest.release.version`, falling back to `window.__DSH_BOOT__.release.version`) so DSH upgrades need no plugin code change; the tag is hidden when neither is available.
+- **Desktop clickable** — the overlay root declares `data-window-drag-exclude`, so clicks still register over Electron desktop drag regions.
 - **Mute toggle** — top-right "SFX ON/OFF", persisted in `localStorage` under `dsh.techSplash.muted`.
 - **No network calls** — apart from loading the DSH page itself, the plugin fetches nothing and reports nothing.
 
@@ -83,8 +85,8 @@ Clone the repository and install it from a local directory (the plugin manager d
 
 ## Compatibility
 
-- DSH: `>=0.2.1-rc.3 <0.3.0` (developed and verified on 0.2.1-rc.3).
-- Platform: the DSH Web UI inside the desktop app or a browser; uses only the stable `shell.overlay`, `locale`, and `theme` extension points.
+- DSH: `^0.4.0-rc.1` (developed and verified on 0.4.0-rc.1; versions 1.2.0 and earlier target `>=0.2.1-rc.3 <0.3.0` and need the older DSH).
+- Platform: the DSH Web UI inside the desktop app or a browser; uses only `shell.overlay` and `locale`, with the theme read from the standard `useTheme` slot prop.
 - No dependencies, no build step, no host-side logic.
 
 If a DSH upgrade breaks it, adjust `engines.dsh` and `dsh.compatibility.dshReleases` in `package.json`, then regenerate the market index.

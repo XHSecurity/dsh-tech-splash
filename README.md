@@ -7,7 +7,7 @@
 <p align="center">
   <a href="https://www.npmjs.com/package/dsh-tech-splash"><img src="https://img.shields.io/npm/v/dsh-tech-splash" alt="npm version" /></a>
   <a href="LICENSE"><img src="https://img.shields.io/github/license/XHSecurity/dsh-tech-splash" alt="license" /></a>
-  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DSH-0.2.1--rc.3%2B-black" alt="DSH 0.2.1-rc.3+" /></a>
+  <a href="https://github.com/deepseek-ai/deepseek-harness"><img src="https://img.shields.io/badge/DSH-0.4.0--rc.1-black" alt="DSH 0.4.0-rc.1" /></a>
 </p>
 
 <p align="center">纯黑白的科幻启动屏：官方鲸鱼徽标、HUD 启动序列、合成科技音效，启动完成后点击进入程序。</p>
@@ -24,7 +24,9 @@
 - **启动日志与遥测**：六行启动日志逐条点亮，右下角深度 / 鳍压 / 气泡 / 链路 / 主题读数。
 - **合成科技音效**：低频起航轰声、逐行“滴”声、就绪双音、点击进入时的上行音阶与气流声；全部由 Web Audio 实时合成，**不加载任何音频文件**。
 - **点击启动进入程序**：进度跑满后停在「引擎就绪 · 等待启动」，点击任意处、点击「点击启动」或按 <kbd>Enter</kbd> 才真正进入；启动中点击只会快进到就绪。
-- **跟随主题**：读取 DSH 当前解析后的主题（系统 / 亮色 / 暗色），并通过 `theme/change` 事件实时同步。
+- **跟随主题**：通过 slot 的标准 `useTheme` prop 读取 DSH 当前解析后的主题（亮色 / 暗色，含跟随系统），实时同步。
+- **版本自动识别**：右上角 `BUILD <版本>` 自动读取当前运行的 DSH 版本（优先 `ctx.modules.manifest.release.version`，回退 `window.__DSH_BOOT__.release.version`），升级 DSH 后无需改插件代码；都取不到时隐藏版本标签。
+- **桌面端可点**：遮罩根节点声明 `data-window-drag-exclude`，在 Electron 桌面窗口的可拖拽区域上也能点击进入。
 - **可静音**：右上角「音效 开/关」，选择会记住（`localStorage`，键名 `dsh.techSplash.muted`）。
 - **零网络请求**：除 DSH 本身的页面加载外，不请求任何外部资源，不上报任何数据。
 
@@ -91,8 +93,8 @@ dsh plugin add dsh-tech-splash
 
 ## 兼容性
 
-- DSH：`>=0.2.1-rc.3 <0.3.0`（在 0.2.1-rc.3 上开发与验证）。
-- 平台：DSH Web / 桌面端（Electron）内的 Web UI；仅使用 `shell.overlay`、`locale`、`theme` 三个稳定扩展点。
+- DSH：`^0.4.0-rc.1`（在 0.4.0-rc.1 上开发与验证；对应 1.2.0 及更早版本面向 `>=0.2.1-rc.3 <0.3.0`，需要旧版 DSH）。
+- 平台：DSH Web / 桌面端（Electron）内的 Web UI；仅使用 `shell.overlay`、`locale` 两个扩展点，主题通过 slot 组件标准 `useTheme` prop 获取。
 - 无依赖、无构建步骤、无 host 半侧逻辑。
 
 如果 DSH 升级后出现不兼容，可在 `package.json` 的 `engines.dsh` 与 `dsh.compatibility.dshReleases` 中调整，并同步更新插件市场索引（`npm run market:index`）。

@@ -26,8 +26,8 @@
         "zh": "DeepSeek HARNESS 启动屏"
       },
       "description": {
-        "en": "Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. Follows the system, light or dark theme automatically.",
-        "zh": "启动时播放纯黑白科幻 HUD 启动序列：官方鲸鱼徽标、环形仪表、启动日志与合成科技音效，启动完成后点击（或按 Enter）进入程序。自动跟随系统 / 亮色 / 暗色主题。"
+        "en": "For DSH 0.4.0-rc.1. Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. The BUILD tag auto-detects the running DSH version, follows light / dark theme live through the standard useTheme prop, and stays clickable over desktop drag regions.",
+        "zh": "适配 DSH 0.4.0-rc.1。启动时播放纯黑白科幻 HUD 启动序列：官方鲸鱼徽标、环形仪表、启动日志与合成科技音效，启动完成后点击（或按 Enter）进入程序。BUILD 标签自动识别当前 DSH 版本，通过标准 useTheme 实时跟随亮 / 暗主题，桌面端可拖拽区域同样可点击。"
       },
       "icon": "../icon.svg",
       "author": "XHSecurity",
@@ -60,13 +60,13 @@
       },
       "versions": [
         {
-          "version": "1.2.0",
-          "publishTimestamp": 1793159670,
+          "version": "1.3.0",
+          "publishTimestamp": 1798348163,
           "source": {
             "type": "npm"
           },
           "engines": {
-            "dsh": ">=0.2.1-rc.3 <0.3.0"
+            "dsh": "^0.4.0-rc.1"
           }
         }
       ]

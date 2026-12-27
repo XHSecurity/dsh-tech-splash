@@ -1,6 +1,6 @@
 {
   "meta": {
     "title": "DeepSeek HARNESS Boot Splash",
-    "description": "Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. Follows the system, light or dark theme automatically."
+    "description": "For DSH 0.4.0-rc.1. Plays a black-and-white sci-fi HUD boot sequence on startup: the official whale mark, rings, boot log and synthesized tech sound cues, then waits for a click (or Enter) to enter the app. The BUILD tag auto-detects the running DSH version, follows light / dark theme live through the standard useTheme prop, and stays clickable over desktop drag regions."
   }
 }

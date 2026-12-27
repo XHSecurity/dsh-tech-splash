@@ -1,7 +1,7 @@
 {
   "name": "dsh-tech-splash",
-  "version": "1.2.0",
-  "description": "DeepSeek HARNESS 黑白科幻启动屏：官方鲸鱼徽标 + HUD 启动序列 + 合成音效，点击启动进入程序，自动跟随系统 / 亮色 / 暗色主题。",
+  "version": "1.3.0",
+  "description": "DeepSeek HARNESS 黑白科幻启动屏（适配 DSH 0.4.0-rc.1）：官方鲸鱼徽标 + HUD 启动序列 + 合成音效，点击启动进入程序，自动识别当前 DSH 版本，实时跟随亮 / 暗主题，桌面端可点击。",
   "type": "module",
   "license": "MIT",
   "author": "XHSecurity",
@@ -44,17 +44,19 @@
   ],
   "engines": {
     "node": ">=22.12.0",
-    "dsh": ">=0.2.1-rc.3 <0.3.0"
+    "dsh": "^0.4.0-rc.1"
   },
   "dsh": {
-    "bundle": { "patch": "./cordis.patch.yml" },
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
     "client": {
       "platform": "web",
       "immediately": true
     },
     "compatibility": {
       "dshReleases": {
-        "0.2.1-rc.3": "compatible"
+        "0.4.0-rc.1": "compatible"
       }
     }
   },

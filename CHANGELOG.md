@@ -2,6 +2,23 @@
 
 本项目的所有重要变更都记录在这里。格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)，版本号遵循 [SemVer](https://semver.org/lang/zh-CN/)。
 
+## [1.3.0] - 2026-12-27
+
+适配 DSH 0.4.0-rc.1，并做一轮稳定性与交互优化。
+
+### Changed
+- 主题改为通过 slot 组件标准 `useTheme` prop 读取当前解析后的 `colorScheme`，移除对 `theme/change` 事件与私有主题服务的依赖；`inject` 收敛为 `slots`、`locale`、`modules`。
+- 顶部时钟拆为独立的 `Clock` 组件，只有它每秒重渲染，启动屏主体不再每秒整体重算。
+- 插件 CSS 改由 `ctx.effect` 注入 `document.head`（`<style data-tech-splash>`），卸载时清理。
+
+### Added
+- 启动屏 `BUILD` 标签自动识别当前运行中的 DSH 版本（优先 `ctx.modules.manifest.release.version`，回退 `window.__DSH_BOOT__.release.version`），不再硬编码版本号；检测不到时隐藏版本标签。
+- 遮罩根节点声明 `data-window-drag-exclude`，适配 Electron 桌面端窗口可拖拽区域的点击。
+
+### Fixed
+- 键盘快捷键忽略焦点位于按钮等交互控件上的 Enter / Space，避免与控件自身激活冲突。
+- 启动屏完全退场后释放 Web Audio 资源。
+
 ## [1.2.0] - 2026-10-28
 
 ### Added

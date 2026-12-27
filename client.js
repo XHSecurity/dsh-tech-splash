@@ -7,8 +7,8 @@
  * The sequence ends in a "ready" state and waits for a click (or Enter) before
  * the app is revealed — that click is also the gesture that unlocks audio.
  *
- * The palette follows the resolved theme (`light` / `dark` / `system`) through
- * `theme/change`; both palettes are pure black-and-white.
+ * The palette follows the slot's standard `useTheme` prop (resolved `light` /
+ * `dark`); both palettes are pure black-and-white.
  */
 window.__ModuleLoader__.load({
   id: 'dsh-tech-splash',
@@ -62,7 +62,7 @@ window.__ModuleLoader__.load({
 
     const ZH = {
       kicker: 'DEEPSEEK HARNESS // BOOT SEQUENCE',
-      ver: 'BUILD 2.6.0',
+      ver: 'BUILD',
       word: 'deepseek',
       badge: 'HARNESS',
       subtitle: '大肥鱼 · 深潜启动序列',
@@ -95,7 +95,7 @@ window.__ModuleLoader__.load({
 
     const EN = {
       kicker: 'DEEPSEEK HARNESS // BOOT SEQUENCE',
-      ver: 'BUILD 2.6.0',
+      ver: 'BUILD',
       word: 'deepseek',
       badge: 'HARNESS',
       subtitle: 'BIG FAT FISH · DIVE ENGINE',
@@ -161,7 +161,7 @@ window.__ModuleLoader__.load({
   position:fixed; inset:0; z-index:9999;
   display:flex; align-items:center; justify-content:center;
   color:var(--tfs-text); font-family:var(--tfs-sans);
-  overflow:hidden; pointer-events:auto; cursor:pointer;
+  overflow:hidden; pointer-events:auto; cursor:pointer; user-select:none; -webkit-user-select:none; touch-action:none;
   transition:opacity .55s ease, filter .55s ease, transform .55s ease;
   -webkit-font-smoothing:antialiased;
   background:
@@ -819,15 +819,31 @@ window.__ModuleLoader__.load({
       ]);
     }
 
+    function Clock() {
+      const [now, setNow] = useState(function () {
+        return new Date();
+      });
+      useEffect(function () {
+        const id = setInterval(function () {
+          setNow(new Date());
+        }, 1000);
+        return function () {
+          clearInterval(id);
+        };
+      }, []);
+      const pad = function (n) {
+        return String(n).padStart(2, '0');
+      };
+      return h('b', { className: 'tfs-clock' }, pad(now.getHours()) + ':' + pad(now.getMinutes()) + ':' + pad(now.getSeconds()));
+    }
+
     function BootScreen(props) {
       const t = props.t;
       const sound = props.sound;
       const scheme = props.scheme;
+      const version = typeof props.version === 'string' ? props.version : '';
       const [phase, setPhase] = useState('boot');
       const [stage, setStage] = useState(0);
-      const [clock, setClock] = useState(function () {
-        return new Date();
-      });
       const [muted, setMuted] = useState(function () {
         return sound ? sound.isMuted() : true;
       });
@@ -898,20 +914,6 @@ window.__ModuleLoader__.load({
         [sound],
       );
 
-      // Wall clock; stopped once the splash is gone.
-      useEffect(
-        function () {
-          if (phase === 'gone') return undefined;
-          const id = setInterval(function () {
-            setClock(new Date());
-          }, 1000);
-          return function () {
-            clearInterval(id);
-          };
-        },
-        [phase],
-      );
-
       // Progress driver.
       useEffect(
         function () {
@@ -959,7 +961,12 @@ window.__ModuleLoader__.load({
         function () {
           if (phase !== 'boot' && phase !== 'ready') return undefined;
           const onKey = function (event) {
-            if (event.key === 'Enter' || event.key === ' ') {
+            const target = event.target;
+            const onControl =
+              target && typeof target.closest === 'function'
+                ? target.closest('button, input, textarea, select, a[href], [contenteditable="true"]')
+                : null;
+            if (!onControl && (event.key === 'Enter' || event.key === ' ')) {
               event.preventDefault();
               start();
             } else if (event.key === 'Escape' && phase === 'boot') {
@@ -993,17 +1000,16 @@ window.__ModuleLoader__.load({
               clearTimeout(id);
             };
           }
+          if (phase === 'gone') {
+            if (sound) sound.dispose();
+            return undefined;
+          }
           return undefined;
         },
-        [phase],
+        [phase, sound],
       );
 
       if (phase === 'gone') return null;
-
-      const pad = function (n) {
-        return String(n).padStart(2, '0');
-      };
-      const hhmmss = pad(clock.getHours()) + ':' + pad(clock.getMinutes()) + ':' + pad(clock.getSeconds());
 
       const ready = phase === 'ready' || phase === 'launch' || phase === 'fading';
       const launching = phase === 'launch' || phase === 'fading';
@@ -1024,6 +1030,9 @@ window.__ModuleLoader__.load({
         if (!next) sound.click();
       };
 
+      const pad = function (n) {
+        return String(n).padStart(2, '0');
+      };
       const rows = [];
       for (let i = 0; i < STAGE_AT.length; i += 1) {
         const passed = ready || i <= stage;
@@ -1065,12 +1074,12 @@ window.__ModuleLoader__.load({
         {
           className: rootClass,
           onClick: start,
+          'data-window-drag-exclude': '',
           role: 'status',
           'aria-live': 'polite',
           'aria-label': t('a11y'),
         },
         [
-          h('style', { key: 'css' }, CSS),
           h('div', { key: 'grid', className: 'tfs-grid', 'aria-hidden': 'true' }),
           h('div', { key: 'sweep', className: 'tfs-sweep', 'aria-hidden': 'true' }),
           h('div', { key: 'scan', className: 'tfs-scan', 'aria-hidden': 'true' }),
@@ -1086,7 +1095,13 @@ window.__ModuleLoader__.load({
               h('i', { key: 'dot', className: 'tfs-dot' }),
               t('kicker'),
             ]),
-            h('span', { key: 'r' }, [h('b', { key: 'clock' }, hhmmss), ' · ' + t('ver')]),
+            h(
+              'span',
+              { key: 'r' },
+              version
+                ? [h(Clock, { key: 'clock' }), ' · ' + t('ver') + ' ' + version]
+                : [h(Clock, { key: 'clock' })],
+            ),
           ]),
           sound
             ? h(
@@ -1149,6 +1164,29 @@ window.__ModuleLoader__.load({
       );
     }
 
+    // Resolve the version of the running DSH host so the HUD build label follows
+    // upgrades on its own. Prefer the live client-modules manifest, then fall
+    // back to the boot manifest global; an unknown version hides the label.
+    const cleanVersion = function (value) {
+      return typeof value === 'string' && value.trim().length > 0 ? value.trim() : '';
+    };
+
+    const detectDshVersion = function (ctx) {
+      try {
+        const manifest = ctx && ctx.modules && ctx.modules.manifest;
+        const version = cleanVersion(manifest && manifest.release && manifest.release.version);
+        if (version) return version;
+      } catch (error) {
+        /* fall through to the boot manifest global */
+      }
+      try {
+        const boot = typeof window !== 'undefined' ? window.__DSH_BOOT__ : null;
+        return cleanVersion(boot && boot.release && boot.release.version);
+      } catch (error) {
+        return '';
+      }
+    };
+
     function apply(ctx) {
       ctx.effect(function () {
         return ctx.locale.register(NS, { zh: ZH, en: EN });
@@ -1174,101 +1212,35 @@ window.__ModuleLoader__.load({
         }, 'tech-splash: audio');
       }
 
-      // ----- theme sync -----------------------------------------------------
-      const listeners = new Set();
-      let scheme = 'dark';
-
-      const themeService = function () {
-        try {
-          if (ctx.theme) return ctx.theme;
-          return typeof ctx.get === 'function' ? ctx.get('theme') : undefined;
-        } catch (error) {
-          return undefined;
-        }
-      };
-
-      const readScheme = function () {
-        const api = themeService();
-        try {
-          if (api && typeof api.getTheme === 'function') {
-            const snapshot = api.getTheme();
-            const colorScheme = snapshot && snapshot.active && snapshot.active.colorScheme;
-            if (colorScheme === 'light' || colorScheme === 'dark') return colorScheme;
-          }
-        } catch (error) {
-          /* fall through to the media query */
-        }
-        try {
-          return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        } catch (error) {
-          return 'dark';
-        }
-      };
-
-      const publish = function (next) {
-        if (next !== 'light' && next !== 'dark') return;
-        if (next === scheme) return;
-        scheme = next;
-        listeners.forEach(function (listener) {
-          try {
-            listener(next);
-          } catch (error) {
-            /* one subscriber must not break the others */
-          }
-        });
-      };
-
-      scheme = readScheme();
-
+      // ----- injected CSS ---------------------------------------------------
+      // Keep plugin styles in a head element owned by this effect instead of
+      // rendering a <style> node inside the overlay tree.
       ctx.effect(function () {
-        const offTheme = ctx.on('theme/change', function (snapshot) {
-          let next = null;
-          try {
-            next = snapshot && snapshot.active ? snapshot.active.colorScheme : null;
-          } catch (error) {
-            next = null;
-          }
-          publish(next === 'light' || next === 'dark' ? next : readScheme());
-        });
-
-        let media = null;
-        let onMedia = null;
-        try {
-          media = window.matchMedia('(prefers-color-scheme: dark)');
-          onMedia = function () {
-            publish(readScheme());
-          };
-          media.addEventListener('change', onMedia);
-        } catch (error) {
-          media = null;
-        }
-
+        if (typeof document === 'undefined' || !document.head) return undefined;
+        const style = document.createElement('style');
+        style.setAttribute('data-tech-splash', '');
+        style.textContent = CSS;
+        document.head.appendChild(style);
         return function () {
-          offTheme();
-          try {
-            if (media && onMedia) media.removeEventListener('change', onMedia);
-          } catch (error) {
-            /* ignore */
-          }
+          if (style.parentNode) style.parentNode.removeChild(style);
         };
-      }, 'tech-splash: theme sync');
+      }, 'tech-splash: styles');
 
-      function SplashHost() {
-        const [current, setCurrent] = useState(scheme);
-        useEffect(function () {
-          const listener = function (next) {
-            setCurrent(next);
-          };
-          listeners.add(listener);
-          const fresh = readScheme();
-          setCurrent(function (previous) {
-            return fresh === previous ? previous : fresh;
-          });
-          return function () {
-            listeners.delete(listener);
-          };
-        }, []);
-        return h(BootScreen, { t: translate, sound: sound, scheme: current });
+      // ----- theme sync -----------------------------------------------------
+      // The renderer passes every slot component the standard `useTheme` hook;
+      // derive the palette from it so the overlay follows live theme changes
+      // without touching plugin-private theme services.
+      function SplashHost(props) {
+        const useTheme =
+          typeof props.useTheme === 'function'
+            ? props.useTheme
+            : function (selector) {
+                return selector({ active: { colorScheme: 'dark' } });
+              };
+        const scheme = useTheme(function (snapshot) {
+          return snapshot && snapshot.active && snapshot.active.colorScheme === 'light' ? 'light' : 'dark';
+        });
+        return h(BootScreen, { t: translate, sound: sound, scheme: scheme, version: detectDshVersion(ctx) });
       }
 
       ctx.slots.inject('shell.overlay', function* () {
@@ -1280,7 +1252,7 @@ window.__ModuleLoader__.load({
     }
 
     return {
-      inject: ['slots', 'locale', 'theme'],
+      inject: ['slots', 'locale', 'modules'],
       apply: apply,
     };
   },
